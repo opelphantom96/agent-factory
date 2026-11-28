@@ -5,21 +5,25 @@
 to https://github.com/opelphantom96/agent-factory, branch master).
 **Registered:** 14 Nov 2026, email andibugil94@gmail.com (confirmation:
 "You're in!", info@qodo.ai, 14 Nov 18:12 WIB).
-**Status at last update:** 26 Nov 2026 ~20:10 WIB (branch
-`day-19-analytics`, Day 19 substance done; master at `b0b4cd4`, PR #6
-merged 26 Nov). `npm run verify` green (70/70 tests on the branch:
+**Status at last update:** 27 Nov 2026 ~08:25 WIB (watch run; branch
+`day-19-analytics`, HEAD `71e370b`; local master still at `b0b4cd4` —
+`git fetch` failed this run, proxy connection reset, so remote master
+unverified locally, but the PR #7 page confirms merge commit `1483637`).
+`npm test` 70/70 pass, `npm run verify` green (re-verified 27 Nov 08:2x WIB:
 48 baseline + 22 new tests: 11 T-012 + 11 PR #7 follow-up). Day 11–18 done
 (see Week 3/4 below): Day 14 COMPLETE (workflow + guard live, Discussion #16
 submitted); Day 15 submitted (X thread, posts 2–5 unverified); Day 16
 INCOMPLETE (Arnica org-only block, Discussion #18 posted 23 Nov);
 Day 17 ACCEPT (Discussion #19 posted 24 Nov 21:07 WIB); Day 18 COMPLETE
 (red build → Qodo feedback → fix → follow-up runs green, Qodo re-review
-0 bugs; Discussion #20 draft ready, not yet posted); Day 19 SUBSTANCE
-DONE, PR #7 FIX IN PROGRESS (T-012 span-undercount rule built + tested,
-factory escalated 3× — twice on false positives, third run authorized by
-the human 19:57 WIB, ESCALATED on already-applied + Qodo CLI unavailable,
-no 4th run; PR #7 created 19:58 WIB, Qodo review found 4 Medium findings,
-fix in progress, merge only after Qodo re-review).
+0 bugs; Discussion #20 submission ✅ POSTED 25 Nov 21:00 WIB, comment
+19891376 — verified live 27 Nov 08:23 WIB); Day 19 COMPLETE 26 Nov
+(PR #7 merged 20:39 WIB, merge commit 1483637, Qodo 0 bugs, 4 Medium
+all ✓ Resolved) — ⚠️ BUT the Day 19 Discussion submission is MISFILED:
+posted 26 Nov 20:42 WIB to Discussion #20 (comment 19923449), which is
+the Day 18 discussion; the Day 19 discussion is #21 and has NO comment
+from opelphantom96 (both verified live 27 Nov 08:21 WIB). Re-post to #21
+needed from the user's GitHub account.
 Qodo account signed in, repo connected to Qodo.
 
 ## How to read this log
@@ -113,11 +117,14 @@ one-step undercount in `detectDrsZones`, same as T-009; fix commit
 48/48 + verify green, re-verified 26 Nov 08:18 WIB; Qodo re-review 0
 bugs, both findings ✓ Resolved, verified live 26 Nov 08:19 WIB).
 Caveats: CI raw log never read verbatim (GitHub API 403 without token);
-PR #6 merged 26 Nov (merge commit be76110); Discussion #20 draft ready, not yet posted —
-needs the user's GitHub account. Full record:
+PR #6 merged 26 Nov (merge commit be76110); Discussion submission ✅
+POSTED 25 Nov 21:00 WIB as opelphantom96 — comment
+https://github.com/orgs/qodo-hackathon/discussions/20#discussioncomment-19891376
+(verified live 27 Nov 08:23 WIB; the "draft ready, not yet posted" note
+in this log was stale). Full record:
 evidence/runs/day-18-ci-feedback.json + day18/ (incl.
 qodo-feedback-pr6.md verbatim + day18-draft.md).
-Day 19 arrived 26 Nov 19:02 WIB — SUBSTANCE DONE, GATE ESCALATED
+Day 19 arrived 26 Nov 19:02 WIB — COMPLETE 26 Nov, PR #7 MERGED
 (question asked + answered from the 6 real Qodo findings on PRs
 #4/#5/#6: one recurring gap, the span-undercount defect, in both zone
 detectors; improvement T-012, a `span-undercount` warning rule in
@@ -131,14 +138,54 @@ detection untouched. Third run authorized by the human 19:57 WIB
 (record `T-012-2026-11-26T12-57-26-623Z.json`): ESCALATED on
 already-applied (0 files changed) + Qodo CLI unavailable; human
 decision: no 4th run, proceed to PR. PR #7 created 26 Nov 19:58 WIB;
-Qodo review on the PR found 4 Medium findings (~20:00 WIB); fix in
-progress on branch `day-19-analytics` (comment stripping, wider span
-pattern, single-pass extraction; local 70/70 + verify green), merge
-only after Qodo re-review. Discussion #20 draft ready, not yet posted.
+Qodo review on the PR found 4 Medium findings (~20:00 WIB); fix commit
+`71e370b` pushed 20:09 WIB (comment stripping, wider span pattern,
+single-pass extraction); all 4 findings shown ✓ Resolved; PR #7 MERGED
+26 Nov 20:39 WIB (merge commit `1483637`, 3 commits, CI 2/2 green —
+verified live 27 Nov 08:21 WIB; nuance: the Qodo review was posted
+20:01 WIB, before the fix commit, and no separate re-review was posted
+after it — the 4 findings display as Resolved on that same review).
+⚠️ MISFILED SUBMISSION: the Day 19 comment was posted 26 Nov 20:42 WIB
+to Discussion #20 (comment `19923449`), which is the Day 18 discussion;
+the Day 19 discussion is #21
+(https://github.com/orgs/qodo-hackathon/discussions/21) and has NO
+comment from opelphantom96 (verified live 27 Nov 08:21 WIB). Re-post
+the `day19/day19-draft.md` text to #21 from the user's GitHub account;
+decide whether to delete the #20 comment. Local re-verify 27 Nov 08:2x
+WIB: `npm test` 70/70 pass, `npm run verify` green (branch
+`day-19-analytics`, HEAD `71e370b`).
 Full record: day19/day-19-analytics.json + day19/day19-draft.md +
 evidence/runs/T-012-2026-11-26T12-52-23-981Z.json +
 T-012-2026-11-26T12-54-08-529Z.json +
 T-012-2026-11-26T12-57-26-623Z.json.
+Day 20 arrived 27 Nov 21:28 WIB — IMPLEMENTED LOCALLY 28 Nov ~08:21
+WIB, BLOCKED on deployment (see below). Ticket T-013: zero-dependency
+`scripts/synthetic-check.mjs` (fetch + assert HTTP 200 AND content
+markers: title, `98.891 s`, `328.3 km/h`, `542 samples`, `5,412 m`;
+exit 0/1, JSON result, `--out` evidence file) + 7 tests
+(`scripts/synthetic-check.test.js`) + hourly GitHub Actions workflow
+`.github/workflows/synthetic-check.yml` (cron `17 * * * *` +
+`workflow_dispatch` with an `expect_marker` input; on failure it
+opens/updates a GitHub Issue via `GITHUB_TOKEN`, and the failed run
+triggers GitHub's failure email to the repo owner). Local proof 28 Nov
+08:21 WIB against a real HTTP server serving the generated dashboard:
+scheduled pass `ok=true`, status 200, `missing=[]`
+(`evidence/runs/day-20-scheduled-pass.json`); controlled failure
+`--expect '00.000 s'` → `ok=false`, `missing=['00.000 s']`, exit 1
+(`evidence/runs/day-20-controlled-failure.json`); the alert text the
+workflow would file is recorded in
+`evidence/runs/day-20-failure-alert.json`. Local `npm test` 77/77,
+`npm run verify` green. BLOCKER: the demo dashboard has NO public
+deployment yet (no GitHub Pages, no hosting config — found in planning
+28 Nov ~06:45 WIB, `day20/day20-plan.md`). The live Pages URL, the
+hourly runs on GitHub, and the live Issue + email alert can only be
+proven after the user approves (a) enabling GitHub Pages on
+`opelphantom96/agent-factory` and (b) the workflow design. Nothing
+pushed yet — branch `day-20-synthetic-check`, local commit only; no PR,
+no Discussion post. Discussion #22 draft: `day20/day20-draft.md` (NOT
+posted — needs the user's GitHub account). Full record: `tickets/
+T-013-synthetic-check.json` + `day20/day20-plan.md` + the three
+`evidence/runs/day-20-*.json` files above.
 
 ## Still needs the user
 
@@ -151,7 +198,7 @@ T-012-2026-11-26T12-57-26-623Z.json.
    pushed (master at 5609afa, PR #1 open for the Day 11 comparison,
    Issue #2 open for the Day 12 ticket-source check).
    The final submission needs a repo link — this is it.
-3. **Daily email (next: Day 19, Thu 26 Nov)** — Day 11 arrived 16 Nov
+3. **Daily email (next: Day 21, Sat 28 Nov)** — Day 11 arrived 16 Nov
    19:04 WIB and is done for real (see Week 3). Day 12 arrived 17 Nov
    19:23 WIB and is done — MIXED ticket-source result (see Week 3).
    Day 13 arrived 18 Nov 19:41 WIB and is done — skill + fresh-session
@@ -165,8 +212,20 @@ T-012-2026-11-26T12-57-26-623Z.json.
    conclusion ACCEPT; Discussion #19 posted 24 Nov 21:07 WIB, comment
    19859639). Day 18 arrived 25 Nov 19:21 WIB — COMPLETE 25 Nov ~21:00
    WIB (red build → Qodo feedback → T-010 fix → follow-up runs green,
-   Qodo re-review 0 bugs; PR #6 open, Discussion #20 draft ready, not
-   yet posted).
+   Qodo re-review 0 bugs; PR #6 merged 26 Nov; Discussion #20 posted 25
+   Nov 21:00 WIB, comment 19891376). Day 19 arrived 26 Nov 19:02 WIB —
+   COMPLETE 26 Nov, PR #7 MERGED; ⚠️ the submission was first MISFILED
+   to Discussion #20 (comment 19923449) — per the main agent it was
+   re-posted to the correct Discussion #21 on 27 Nov 10:53 WIB
+   (comment 19940370) and the #20 comment deleted; the comment itself
+   was not visible in this run's fetched page text (fetch shows the
+   discussion body only), so treat the re-post as reported, not
+   re-verified here. Day 20 arrived 27 Nov 21:28
+   WIB — IMPLEMENTED LOCALLY 28 Nov ~08:21 WIB (T-013: synthetic-check
+   script + 7 tests + hourly workflow; local pass + controlled-failure
+   proofs recorded); BLOCKED on deployment — needs user approval to
+   enable GitHub Pages + the workflow design before push/PR/Discussion
+   #22 post.
    Each email carries the next challenge instructions and the GitHub
    Discussion link for submitting it. The mailbox is checked daily
    ~08:17 WIB.

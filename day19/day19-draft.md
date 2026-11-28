@@ -1,20 +1,24 @@
 # Qodo Hackathon — Day 19: What is your factory learning?
 
-**Status: DRAFT — NOT POSTED. Needs a browser session (GitHub account opelphantom96) to post.**
+**Status: POSTED 26 Nov 2026 20:42 WIB — Discussion #20 comment https://github.com/orgs/qodo-hackathon/discussions/20#discussioncomment-19923449 (verified: content matches this file, DRAFT meta line excluded).**
+
+**⚠️ CORRECTION 27 Nov 08:21 WIB (watch run, verified live): Discussion #20 is the Day 18 discussion — this comment is MISFILED. The Day 19 discussion is #21 (https://github.com/orgs/qodo-hackathon/discussions/21), which has no comment from opelphantom96. Re-post this text to #21 from the user's GitHub account; decide whether to delete the #20 comment.**
 
 - Challenge email: Filip Hric at Qodo, 26 Nov 2026 19:02 WIB
   (Gmail id `1a217bc3653a27e3`) — "Day 19: What is your factory learning?"
 - Discussion: https://github.com/orgs/qodo-hackathon/discussions/20
   ("Day 19: What is your factory learning?")
 - Repo: https://github.com/opelphantom96/agent-factory (public, personal account)
-- Outcome: **Work complete except merge + this post.** PR #7 created
-  26 Nov 19:58 WIB; Qodo reviewed it ~20:00 WIB with 4 Medium findings;
-  the fix is in progress on this branch (merge only after Qodo
-  re-review). Question asked and answered from the real review records,
-  one evidence-based improvement built and tested (70/70, verify green),
-  factory escalated 3× on process grounds (2 false positives +
-  1 already-applied re-run) — human decision 19:57 WIB: proceed to
-  PR with local approval basis, Qodo review on the PR, then merge.
+- Outcome: **COMPLETE.** PR #7 created 26 Nov 19:58 WIB; Qodo reviewed
+  it ~20:00 WIB with 4 Medium findings; the fix (commit 71e370b) was
+  pushed 20:09 WIB and Qodo marked all 4 findings '✓ Resolved' in its
+  own review; PR merged 26 Nov 20:39 WIB (merge commit 1483637, 3
+  commits, CI 2/2 green). Question asked and answered from the real
+  review records, one evidence-based improvement built and tested
+  (70/70, verify green), factory escalated 3× on process grounds
+  (2 false positives + 1 already-applied re-run) — human decision
+  19:57 WIB: proceed to PR with local approval basis, Qodo review on
+  the PR, then merge.
 
 ## Question and scope
 
@@ -91,9 +95,10 @@ the existing code). No gate weakened, nothing under `scripts/**`
 touched. Qodo review did NOT run at factory time (Qodo CLI 2.7.0
 present, but the `qodo review` commands failed in all three factory
 runs; approval basis is local checks only, `qodoReviewPending=true`)
-— Qodo reviewed PR #7 instead (~20:00 WIB, 4 Medium findings; the fix
-is in progress, re-review required before merge, per the T-009/T-011
-pattern).
+— Qodo reviewed PR #7 instead (~20:00 WIB, 4 Medium findings; fix
+71e370b pushed 20:09 WIB, Qodo marked all 4 '✓ Resolved', no separate
+new review posted (checked until 20:20 WIB), merged 20:39 WIB per the
+T-009/T-011 pattern).
 
 ## Factory gate — escalated twice (honest record)
 
@@ -136,14 +141,16 @@ Full record: `day19/day-19-analytics.json` + `evidence/runs/T-012-…`.
 
 - Whether Qodo Analytics is reachable for trial participants, and
   whether its counts agree with this 6-finding sample.
-- Whether Qodo's re-review of PR #7 clears the 4 findings from its
-  first review (fix in progress).
+- Whether Qodo posts a separate fresh review of PR #7 after the merge
+  (its first review already marks all 4 findings resolved; no separate
+  new review appeared by 20:20 WIB).
 - Nothing else on the factory side: run 3 was authorized and
   escalated on already-applied + Qodo-CLI-unavailable; the human
   decision is to proceed to PR (no 4th run).
 
-Status (COMPLETE or INCOMPLETE) and reason: **INCOMPLETE on process,
-COMPLETE on substance** — the question is answered from evidence, the
-improvement is built, tested and verified locally, but the factory
-gate escalated 3×; PR #7 was created and Qodo reviewed it (4 Medium
-findings, fix in progress); merge + this post are still pending.
+Status (COMPLETE or INCOMPLETE) and reason: **COMPLETE on substance,
+INCOMPLETE on process** — the question is answered from evidence, the
+improvement is built, tested and verified locally, PR #7 is merged
+(1483637) and this post completes Day 19; but the factory gate
+escalated 3× (2 false positives + 1 already-applied re-run), so the
+process record is not a clean pass.

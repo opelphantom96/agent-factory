@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "url": "http://127.0.0.1:8123/",
+  "status": 200,
+  "missing": [
+    "00.000 s"
+  ],
+  "checkedAt": "2026-11-28T01:21:02.396Z",
+  "durationMs": 31
+}
