@@ -1,0 +1,74 @@
+# Day 20 (T-013): scheduled synthetic check on the deployed F1 dashboard.
+# Runs hourly + on demand. On failure it opens (or updates) a GitHub Issue
+# in this repo via GITHUB_TOKEN; the failed run also triggers GitHub's
+# failure notification email to the repo owner. Both are the alert route
+# the user actually reads — no third-party account, no secret in the repo.
+#
+# PREREQUISITE (user decision, see day20/day20-plan.md): GitHub Pages must
+# be enabled on opelphantom96/agent-factory serving this repo, so the URL
+# below is live. Until then the hourly runs fail with "fetch failed" and
+# the workflow proves the alert route, not the dashboard.
+name: Synthetic check
+
+on:
+  schedule:
+    - cron: '17 * * * *' # hourly, at :17 past the hour
+  workflow_dispatch:
+    inputs:
+      expect_marker:
+        description: 'Optional single marker to expect instead of the defaults (use e.g. 00.000 s for a controlled-failure run)'
+        required: false
+        default: ''
+
+env:
+  # Pages URL of the deployed dashboard (repo root published; dashboard at apps/f1-telemetry/).
+  SYNTHETIC_CHECK_URL: https://opelphantom96.github.io/agent-factory/apps/f1-telemetry/
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run synthetic check
+        id: check
+        run: |
+          set +e
+          if [ -n "${{ inputs.expect_marker }}" ]; then
+            node scripts/synthetic-check.mjs --out synthetic-check-result.json --expect "${{ inputs.expect_marker }}"
+          else
+            node scripts/synthetic-check.mjs --out synthetic-check-result.json
+          fi
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+      - name: Upload check result
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-check-result
+          path: synthetic-check-result.json
+      - name: Alert — open/update Issue on failure
+        if: steps.check.outputs.exit != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          BODY=$(cat synthetic-check-result.json)
+          TITLE="[synthetic-check] F1 dashboard check FAILED"
+          EXISTING=$(gh issue list --search "$TITLE in:title" --state open --json number --jq '.[0].number // empty')
+          ISSUE_BODY="The scheduled synthetic check on the deployed F1 dashboard failed.
+
+          - **URL:** $SYNTHETIC_CHECK_URL
+          - **Run:** $RUN_URL
+          - **Result:** \`$BODY\`
+
+          First-response plan (day20/day20-draft.md): open the Pages URL and check down-vs-wrong-content, re-run \`npm run demo\` and diff, check \`apps/f1-telemetry/data.json\` and the last CI run, check GitHub Pages status."
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$ISSUE_BODY"
+            echo "Updated existing issue #$EXISTING"
+          else
+            gh issue create --title "$TITLE" --body "$ISSUE_BODY"
+          fi
