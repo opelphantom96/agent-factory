@@ -1,0 +1,66 @@
+{
+  "ticket": "T-015",
+  "startedAt": "2026-11-30T20:33:36.647Z",
+  "qodo": {
+    "available": false,
+    "reason": "qodo CLI not installed or not signed in — needs a Qodo account (free hackathon license)"
+  },
+  "stages": {
+    "spec": {
+      "ok": true,
+      "errors": [],
+      "title": "Fix README Quickstart: runnable example ticket, default branch, demo viewing"
+    },
+    "planReview": {
+      "ok": true,
+      "rulesChecked": 5,
+      "findings": [
+        {
+          "severity": "info",
+          "type": "plan-ok",
+          "message": "plan satisfies AGENTS.md rules (5 steps)"
+        }
+      ],
+      "qodo": {
+        "available": false,
+        "reason": "qodo CLI not installed or not signed in — needs a Qodo account (free hackathon license)"
+      }
+    },
+    "implement": {
+      "ok": true,
+      "changeScript": "tickets/changes/t-015-readme-quickstart.mjs",
+      "changedFiles": [
+        "README.md",
+        "AGENTS.md"
+      ],
+      "output": "README: added clone lines (default branch: master)\nREADME: added demo viewing line\nREADME: example ticket T-001 -> T-016\nREADME: added one-shot ticket note\nAGENTS.md: example ticket T-001 -> T-016\nwrote tickets/T-016-gear-changes.json\nwrote tickets/changes/t-016-gear-changes.mjs\n"
+    },
+    "codeReview": {
+      "ok": true,
+      "findings": [
+        {
+          "severity": "info",
+          "type": "diff-ok",
+          "message": "2 file(s) changed, no blocking findings"
+        }
+      ],
+      "qodo": {
+        "available": false,
+        "reason": "qodo CLI not installed or not signed in — needs a Qodo account (free hackathon license)"
+      }
+    },
+    "autoFix": {
+      "fixed": [],
+      "remaining": []
+    },
+    "verify": {
+      "ok": true,
+      "output": "[verify] syntax src/demo/braking.test.js: OK\n[verify] syntax src/demo/drs.test.js: OK\n[verify] syntax src/demo/fastest-sector.test.js: OK\n[verify] syntax src/demo/features.js: OK\n[verify] syntax src/demo/lap-compare.test.js: OK\n[verify] syntax src/demo/legend.test.js: OK\n[verify] syntax src/demo/render.js: OK\n[verify] syntax src/demo/telemetry.js: OK\n[verify] syntax src/demo/telemetry.test.js: OK\n[verify] syntax src/demo/topspeed.test.js: OK\n[verify] syntax src/factory/approval-basis.test.js: OK\n[verify] syntax src/factory/evidence.js: OK\n[verify] syntax src/factory/fixer.js: OK\n[verify] syntax src/factory/index.js: OK\n[verify] syntax src/factory/qodo.js: OK\n[verify] syntax src/factory/review-config.test.js: OK\n[verify] syntax src/factory/review.js: OK\n[verify] syntax src/factory/span-undercount.test.js: OK\n[verify] syntax src/factory/tickets.js: OK\n[verify] syntax scripts/automation.mjs: OK\n[verify] syntax scripts/compare-review.mjs: OK\n[verify] syntax scripts/evidence-log-check.mjs: OK\n[verify] syntax scripts/evidence-log-check.test.js: OK\n[verify] syntax scripts/mine-rules.mjs: OK\n[verify] syntax scripts/readme.test.js: OK\n[verify] syntax scripts/synthetic-check.mjs: OK\n[verify] syntax scripts/synthetic-check.test.js: OK\n[verify] syntax scripts/verify.mjs: OK\n[verify] syntax scripts/verify.test.js: OK\n[verify] syntax tickets/changes/t-001-drs-zones.mjs: OK\n[verify] syntax tickets/changes/t-002-lap-compare.mjs: OK\n[verify] syntax tickets/changes/t-003-legend.mjs: OK\n[verify] syntax tickets/changes/t-004-topspeed.mjs: OK\n[verify] syntax tickets/changes/t-005-review-config.mjs: OK\n[verify] syntax tickets/changes/t-006-evidence-log-check.mjs: OK\n[verify] syntax tickets/changes/t-007-verify-change-scripts.mjs: OK\n[verify] syntax tickets/changes/t-008-braking-zones.mjs: OK\n[verify] syntax tickets/changes/t-009-fix-qodo-mediums.mjs: OK\n[verify] syntax tickets/changes/t-011-fix-qodo-high.mjs: OK\n[verify] syntax tickets/changes/t-012-span-undercount-check.mjs: OK\n[verify] syntax tickets/changes/t-014-fastest-sector.mjs: OK\n[verify] syntax tickets/changes/t-015-readme-quickstart.mjs: OK\n[verify] syntax tickets/changes/t-016-gear-changes.mjs: OK\n✔ valid run record passes every check (1.859073ms)\n✔ missing stage fails stages-present and verdict-consistent (0.429673ms)\n✔ auto-fix success (T-004 shape) is consistent with APPROVED (0.236544ms)\n✔ auto-fix with remaining findings fails verdict-consistent (0.376313ms)\n✔ APPROVED with a failing stage fails verdict-consistent (0.201442ms)\n✔ ESCALATED with a failing stage is consistent (0.185087ms)\n✔ filename and ticket mismatch fails (0.131016ms)\n✔ ticket missing from EVIDENCE.md fails logged-in-evidence-md (0.159869ms)\n✔ day-11-style record is other evidence, not a failed run (0.336784ms)\n✔ checkEvidenceLog passes on a healthy fixture (2.454976ms)\n✔ checkEvidenceLog fails on a missing stage (two checks) and on unparseable JSON (0.910223ms)\n✔ ticket with no run record is reported (0.764565ms)\n✔ missing runs direc"
+    }
+  },
+  "verdict": "APPROVED",
+  "approvalBasis": "local checks only (spec, plan review, code review, verify) — Qodo review did not run at factory time and is still required on the PR (plan review: qodo CLI not installed or not signed in — needs a Qodo account (free hackathon license); code review: qodo CLI not installed or not signed in — needs a Qodo account (free hackathon license))",
+  "qodoReviewPending": true,
+  "demoArtifact": "apps/f1-telemetry/index.html",
+  "finishedAt": "2026-11-30T20:33:45.867Z"
+}

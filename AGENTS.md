@@ -23,7 +23,7 @@ software factory", 2 Nov – 2 Dec 2026). Challenge evidence lives in
 - Node.js 20+ (developed on Node 24). **Zero runtime dependencies** —
   `npm install` is a no-op.
 - Build the demo dashboard: `npm run demo` → open `apps/f1-telemetry/index.html`
-- Run the factory on a ticket: `node src/factory/index.js run --ticket T-001`
+- Run the factory on a ticket: `node src/factory/index.js run --ticket T-016` (the runnable example ticket)
 - Watch for new tickets (automation stand-in): `npm run automation`
 
 ## Verify

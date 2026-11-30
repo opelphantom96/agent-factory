@@ -1,0 +1,19 @@
+{
+  "acceptance": [
+    "gearChanges(samples) returns the number of gear shifts in the lap (samples where gear differs from the previous sample)",
+    "Dashboard shows a 'Gear changes' section naming the count for the lap",
+    "New tests in src/demo/gear-changes.test.js pass (synthetic gear sequence, real-lap cross-check, render output)",
+    "Full verify suite green (npm test + npm run verify); no gate weakened; zero new dependencies"
+  ],
+  "change": "tickets/changes/t-016-gear-changes.mjs",
+  "files": [
+    "src/demo/features.js"
+  ],
+  "goal": "Example ticket for the README Quickstart (status ready): show the number of gear changes on the F1 dashboard. The dashboard charts gear over the lap but never says how many times the driver shifted. Add a small 'Gear changes' section with the count for the lap.",
+  "id": "T-016",
+  "status": "ready",
+  "tests": [
+    "src/demo/gear-changes.test.js"
+  ],
+  "title": "Show the number of gear changes on the dashboard"
+}

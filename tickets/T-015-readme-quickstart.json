@@ -1,0 +1,22 @@
+{
+  "acceptance": [
+    "README Quickstart example ticket is runnable: the ticket named in `run --ticket` has status \"ready\" (T-016, the example ticket)",
+    "README names the default branch (master) in the clone/setup instructions",
+    "README Quickstart tells the reader to open apps/f1-telemetry/index.html in a browser after `npm run demo`",
+    "README explains that tickets are one-shot: a done ticket fails the spec gate and the factory escalates by design, and how to run the factory again (new ticket)",
+    "AGENTS.md Setup no longer points at the done T-001 example (same fix)",
+    "scripts/readme.test.js passes (fails before the fix, passes after); full verify suite green (npm test + npm run verify); no gate weakened; zero new dependencies"
+  ],
+  "change": "tickets/changes/t-015-readme-quickstart.mjs",
+  "files": [
+    "README.md",
+    "AGENTS.md"
+  ],
+  "goal": "Final challenge (30 Nov-2 Des): fix the README Quickstart gaps found by the fresh-clone setup check. A newcomer following README runs `node src/factory/index.js run --ticket T-001`, but T-001 is done, so the factory escalates and the newcomer thinks it is broken. README also never names the default branch (master) and never says how to view the demo in a browser. Fix the Quickstart to point at a runnable example ticket (T-016), name the default branch, explain the one-shot ticket rule, and say how to open the dashboard.",
+  "id": "T-015",
+  "status": "done",
+  "tests": [
+    "scripts/readme.test.js"
+  ],
+  "title": "Fix README Quickstart: runnable example ticket, default branch, demo viewing"
+}

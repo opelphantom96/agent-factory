@@ -16,14 +16,25 @@ itself, driven by a ticket in `tickets/`.
 ## Quickstart
 
 ```bash
+git clone https://github.com/opelphantom96/agent-factory.git   # default branch: master
+cd agent-factory
 npm test            # all tests (node:test, zero dependencies)
 npm run verify      # syntax check + tests + demo rebuild
 npm run demo        # build the dashboard → apps/f1-telemetry/index.html
-node src/factory/index.js run --ticket T-001   # run the factory on a ticket
+                    # then open apps/f1-telemetry/index.html in your browser
+node src/factory/index.js run --ticket T-016   # run the factory on the example ticket
 npm run automation  # watch tickets/ and auto-run new "ready" tickets
 ```
 
 Node 20+ required. No dependencies to install.
+
+T-016 is the runnable example ticket (status "ready"): the factory adds a
+small "Gear changes" section to the dashboard, runs the tests, and approves
+the change. Tickets are one-shot — once a ticket has run, its status becomes
+"done". Running a done ticket (for example T-001, which is already done)
+fails the spec gate and the factory escalates by design; that is not a broken
+factory. To run the factory again, create a new ticket — see tickets/ for the
+format (goal, acceptance criteria, change script, test).
 
 ## How the factory works
 
