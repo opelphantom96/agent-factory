@@ -167,3 +167,31 @@ FEATURES.push({
     return { svgExtra: rects, htmlExtra: html };
   },
 });
+
+export function fastestSector(samples) {
+  // The fastest of the lap's 3 sectors (same 0-1804 / 1804-3608 /
+  // 3608-5412 m split as sectorTimes). Ties go to the earliest sector.
+  const times = sectorTimes(samples);
+  let best = 0;
+  for (let s = 1; s < 3; s++) {
+    if (times[s] < times[best]) best = s;
+  }
+  return { sector: best + 1, timeS: times[best] };
+}
+
+FEATURES.push({
+  id: 'fastest-sector',
+  title: 'Fastest sector',
+  render(ctx) {
+    const times = sectorTimes(ctx.samples);
+    const best = fastestSector(ctx.samples);
+    const parts = times.map(function (t, i) {
+      const label = 'S' + (i + 1) + ' ' + t.toFixed(3) + ' s';
+      return i === best.sector - 1 ? '<strong>' + label + ' ★</strong>' : label;
+    }).join(' · ');
+    const html = '<section><h2>Fastest sector</h2><p>Sector ' + best.sector
+      + ' was the fastest part of the lap: <strong>' + best.timeS.toFixed(3)
+      + ' s</strong> (' + parts + ').</p></section>';
+    return { htmlExtra: html };
+  },
+});

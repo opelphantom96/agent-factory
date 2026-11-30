@@ -1,0 +1,19 @@
+{
+  "acceptance": [
+    "fastestSector(samples) returns the fastest of the 3 sectors ({ sector: 1-3, timeS }) using the same sector split as sectorTimes; ties go to the earliest sector",
+    "Dashboard shows a 'Fastest sector' section naming the fastest sector and its time, with all three sector times listed and the fastest marked",
+    "New tests in src/demo/fastest-sector.test.js pass (synthetic fastest sector, real-lap cross-check vs sectorTimes, tie-break, render output)",
+    "Full verify suite green (npm test + npm run verify); no gate weakened; zero new dependencies"
+  ],
+  "change": "tickets/changes/t-014-fastest-sector.mjs",
+  "files": [
+    "src/demo/features.js"
+  ],
+  "goal": "Final challenge (30 Nov-2 Des): highlight the fastest sector of the lap on the F1 dashboard. The lap-comparison table shows deltas vs a reference lap, but nothing tells the viewer which part of THIS lap was fastest. Add a small 'Fastest sector' section: the fastest sector (1-3) with its time, all three sector times listed, fastest marked.",
+  "id": "T-014",
+  "status": "done",
+  "tests": [
+    "src/demo/fastest-sector.test.js"
+  ],
+  "title": "Highlight the fastest sector of the lap"
+}
